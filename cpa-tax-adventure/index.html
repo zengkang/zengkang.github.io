@@ -891,6 +891,101 @@ footer.site-foot {
   color: var(--ink-muted);
 }
 
+
+  /* ==================== V2: Mobile Portrait Adaptation ==================== */
+  @media (max-width: 640px) {
+    html { -webkit-text-size-adjust: 100%; }
+    body { overflow-x: hidden; }
+
+    /* --- Compact sticky header --- */
+    .topbar-inner { padding: 8px 12px; gap: 6px; }
+    .brand { gap: 8px; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 11px; font-size: 16px; border-width: 1.5px; border-bottom-width: 4px; }
+    .brand-title { font-size: 14px; }
+    .brand-sub { font-size: 10.5px; line-height: 1.45; }
+    .hud-stats { gap: 5px; }
+    .stat-pill { padding: 4px 9px; font-size: 11.5px; gap: 4px; border-width: 1.5px; border-bottom-width: 3px; }
+    .hud-stats .btn-3d.sm { padding: 5px 8px; font-size: 11.5px; border-bottom-width: 3px; border-radius: 10px; }
+
+    /* --- Mode tabs: compact two-row layout --- */
+    .mode-nav { padding: 10px 12px 0; gap: 8px; }
+    .mode-tabs { gap: 6px; }
+    .mode-tab { padding: 7px 11px; font-size: 12.5px; border-radius: 12px; border-bottom-width: 4px; gap: 5px; }
+    .mode-tab .badge-count { font-size: 10px; padding: 1px 5px; }
+
+    /* --- Container / hero --- */
+    .container { padding: 12px 12px 56px; }
+    .hero-bento { padding: 16px 14px; gap: 14px; border-radius: 20px; margin-bottom: 16px; }
+    .hero-left { min-width: 0; }
+    .hero-left h1 { font-size: 22px; }
+    .hero-left p { font-size: 13px; }
+    .overall-progress { max-width: none; }
+    .mascot-box { max-width: none; width: 100%; padding: 12px 14px; border-radius: 18px; gap: 12px; }
+    .mascot-svg { width: 46px; height: 46px; }
+    .mascot-text { font-size: 12.5px; }
+
+    /* --- Filters / cards --- */
+    .filter-bar { gap: 8px; margin-bottom: 14px; }
+    .world-pills { gap: 6px; }
+    .world-pill { padding: 6px 11px; font-size: 12px; }
+    .search-box { min-width: 0; width: 100%; }
+    .cards-grid { gap: 12px; }
+    .topic-card { padding: 14px 14px 12px; border-radius: 18px; border-bottom-width: 5px; gap: 8px; }
+    .card-desc { font-size: 12.5px; }
+    .card-lab-hint { font-size: 11.5px; }
+
+    /* --- Topic modal --- */
+    .modal-backdrop { padding: 10px 8px 24px; }
+    .modal-shell { padding: 16px 12px 20px; border-radius: 20px; border-bottom-width: 5px; }
+    .modal-head { gap: 10px; padding-bottom: 12px; margin-bottom: 14px; }
+    .modal-title-group h2 { font-size: 19px; }
+    .modal-law-tag { font-size: 11px; }
+    .study-split { gap: 14px; }
+    .chunky-box { padding: 14px; border-radius: 18px; }
+    .lab-header { gap: 8px; }
+    .lab-header h3 { font-size: 15.5px; }
+    .lab-sub { font-size: 12.5px; }
+    .lab-btn-row { gap: 6px; }
+    .lab-chip { padding: 7px 10px; font-size: 12.5px; }
+    .lab-kpi-grid { gap: 8px; }
+    .lab-kpi { padding: 8px 10px; }
+    .lab-slider-top { flex-wrap: wrap; }
+    .lab-slider-wrap { margin-bottom: 10px; }
+    .arena-hud { flex-wrap: wrap; gap: 8px; }
+    .switch-row { gap: 8px; font-size: 12.5px; }
+    .quiz-stem { font-size: 14.5px; }
+    .opt-btn { padding: 10px 12px; font-size: 13px; }
+    .q-source-tag { font-size: 11.5px; }
+    .voucher-line { flex-wrap: wrap; gap: 8px; }
+    .note-card { padding: 10px 12px; font-size: 12px; }
+    .gate-card { padding: 10px; font-size: 12px; }
+    .scan-item { font-size: 12px; padding: 9px 6px; }
+    .site-foot { padding: 18px 14px; font-size: 11px; line-height: 1.6; }
+
+    /* --- Lab inline multi-column grids: 2 columns on phones --- */
+    #modalLabBody [style*="grid-template-columns:repeat(4,1fr)"],
+    #modalLabBody [style*="grid-template-columns:repeat(5,1fr)"],
+    #modalLabBody [style*="grid-template-columns:repeat(3,1fr)"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .rail-track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .stair-stage { gap: 6px; padding: 10px 6px 8px; height: 165px; }
+    .stair-bar .rate { font-size: 15px; }
+    .stair-bar .deduct { font-size: 9.5px; }
+    .stair-cap { font-size: 10px; }
+    .waterfall-grid { gap: 4px; padding: 10px 5px 8px; }
+    .wf-lbl { font-size: 9.5px; }
+
+    /* --- Other views --- */
+    .lab-kpi-val { font-size: 16px; }
+    .badges-grid { gap: 8px; }
+    .ach-card { padding: 10px 8px; }
+    .ach-name { font-size: 12.5px; }
+    .ach-desc { font-size: 11px; }
+    .match-tile { font-size: 12.5px; }
+    .match-grid { gap: 8px; }
+  }
+
   </style>
 </head>
 <body>
@@ -4148,7 +4243,7 @@ function renderInspector() {
       <div class="voucher-paper">
         <div class="voucher-head">
           <div>
-            <h3 style="font-size:18px;font-weight:900;">${c.title}</h3>
+            <h3 style="font-size:18px;font-weight:900;">${c.title.replace(/^案件 #\d+\s*·\s*/, `案件 #${String(auditIdx + 1).padStart(2, '0')} · `)}</h3>
             <div style="font-size:12.5px;font-weight:700;color:var(--ink-secondary);margin-top:2px;">${c.voucherMeta}</div>
           </div>
           <div class="stamp-seal ${solved?'stamped mint':''}" id="auditSeal">${solved?'已查获归档':'待稽查'}</div>
