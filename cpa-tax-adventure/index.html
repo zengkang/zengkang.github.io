@@ -484,6 +484,35 @@ body {
   position: relative;
   animation: modalPop 0.28s var(--ease-bounce);
 }
+.modal-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  background: #fff;
+  color: #0F172A;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 5;
+  transition: background 0.15s, transform 0.15s;
+}
+.modal-x:hover { background: #F1F5F9; }
+.modal-x:active { transform: translateY(2px); border-bottom-width: 2px; }
+.modal-title-group { padding-right: 38px; }
+@media (max-width: 640px) {
+  .modal-x { top: 10px; right: 10px; width: 30px; height: 30px; font-size: 13.5px; border-bottom-width: 3px; }
+  .modal-title-group { padding-right: 34px; }
+}
 @keyframes modalPop {
   from { opacity: 0; transform: scale(0.96) translateY(12px); }
   to { opacity: 1; transform: scale(1) translateY(0); }
@@ -1089,6 +1118,7 @@ footer.site-foot {
   <!-- TOPIC STUDY MODAL -->
   <div class="modal-backdrop" id="topicModal" role="dialog" aria-modal="true">
     <div class="modal-shell">
+      <button class="modal-x" id="modalXBtn" type="button" aria-label="关闭">✕</button>
       <div class="modal-head">
         <div class="modal-title-group">
           <span class="tag t-sky" id="modalTag"></span>
@@ -3915,15 +3945,33 @@ function openTopicModal(topicId) {
   }
 
   renderModalQuiz();
-  document.getElementById('topicModal').classList.add('open');
+  const modalEl = document.getElementById('topicModal');
+  if (!modalEl.classList.contains('open')) {
+    try { history.pushState({ cpaTopicModal: true }, ''); modalHistoryPushed = true; } catch (e) {}
+  }
+  modalEl.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 
-function closeTopicModal() {
-  document.getElementById('topicModal').classList.remove('open');
+let modalHistoryPushed = false;
+
+function closeTopicModal(fromHistory) {
+  const modalEl = document.getElementById('topicModal');
+  if (!modalEl.classList.contains('open')) return;
+  modalEl.classList.remove('open');
   document.body.style.overflow = '';
   renderMap();
+  if (!fromHistory && modalHistoryPushed) {
+    modalHistoryPushed = false;
+    history.back();
+  } else {
+    modalHistoryPushed = false;
+  }
 }
+
+window.addEventListener('popstate', () => {
+  if (document.getElementById('topicModal').classList.contains('open')) closeTopicModal(true);
+});
 
 function renderModalQuiz() {
   const t = currentTopic;
@@ -4513,7 +4561,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (AppState.soundOn) Sound.pop();
   });
   document.getElementById('saveQuickBtn').addEventListener('click', () => switchView('profile'));
-  document.getElementById('closeModalBtn').addEventListener('click', closeTopicModal);
+  document.getElementById('closeModalBtn').addEventListener('click', () => closeTopicModal());
+  document.getElementById('modalXBtn').addEventListener('click', () => closeTopicModal());
   document.getElementById('topicModal').addEventListener('click', e => { if (e.target.id === 'topicModal') closeTopicModal(); });
   document.getElementById('searchInput').addEventListener('input', e => { searchQuery = e.target.value; renderMap(); });
   document.getElementById('mascotBox').addEventListener('click', () => {
