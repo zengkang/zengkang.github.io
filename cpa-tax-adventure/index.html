@@ -896,9 +896,9 @@ input[type="range"] { width: 100%; accent-color: var(--sky); cursor: pointer; he
 #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 120; }
 .toast {
   position: fixed;
-  bottom: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px) + var(--toast-lift, 0px));
   left: 50%;
-  transform: translateX(-50%) translateY(90px);
+  transform: translateX(-50%) translateY(calc(100% + 40px));
   background: var(--ink);
   color: #fff;
   padding: 11px 20px;
@@ -909,6 +909,10 @@ input[type="range"] { width: 100%; accent-color: var(--sky); cursor: pointer; he
   box-shadow: 0 14px 30px rgba(15, 23, 42, 0.28);
   transition: transform 0.32s var(--ease-bounce);
   pointer-events: none;
+  max-width: calc(100vw - 28px);
+  box-sizing: border-box;
+  text-align: center;
+  line-height: 1.4;
 }
 .toast.show { transform: translateX(-50%) translateY(0); }
 
@@ -3750,8 +3754,22 @@ function saveState() {
 
 // ==================== TOAST & MASCOT ====================
 let toastTimer = null;
+function updateToastLift() {
+  let lift = 0;
+  const vv = window.visualViewport;
+  if (vv) lift = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
+  document.documentElement.style.setProperty('--toast-lift', Math.round(lift) + 'px');
+}
+window.addEventListener('resize', updateToastLift);
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', updateToastLift);
+  window.visualViewport.addEventListener('scroll', updateToastLift);
+}
+updateToastLift();
+
 function showToast(msg) {
   const el = document.getElementById('toastEl');
+  updateToastLift();
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toastTimer);
